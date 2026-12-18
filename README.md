@@ -2,12 +2,12 @@
  
 By [Elnara Kanybek](https://github.com/ElnaraKanybek)
  
-MyChef is a full-stack recipe management platform where users can discover, create, save, and manage recipes. It features user authentication, personalized recipe lists, ingredient and step management, recipe filtering and sorting, and role-based admin controls.
+MyChef is a full-stack recipe platform for home cooks who want one place to share their own recipes and save ones from the community. Users can discover, create, save and manage recipes, with login, personal recipe lists, filtering and sorting, and admin controls for moderation.
  
-Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/mychef-recipe-manager#webpage-demonstration) (click here)
+Go to demo: [Webpage Demo](#webpage-demonstration)
  
 ## Overview
- 
+* [Why I Built This](#why-i-built-this)
 * [Core Functionality](https://github.com/ElnaraKanybek/mychef-recipe-manager#core-functionality)
 * [Requirements](https://github.com/ElnaraKanybek/mychef-recipe-manager#requirements)
 * [Entity Relationships](https://github.com/ElnaraKanybek/mychef-recipe-manager#entity-relationships)
@@ -16,6 +16,11 @@ Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/mychef-recipe-manage
 * [Tech Stack](https://github.com/ElnaraKanybek/mychef-recipe-manager#tech-stack)
 * [Project Structure](https://github.com/ElnaraKanybek/mychef-recipe-manager#project-structure)
 * [Getting Started](https://github.com/ElnaraKanybek/mychef-recipe-manager#getting-started)
+
+## Why We Built This
+
+Our recipes were scattered across screenshots, notes and bookmarks, so we built one place to keep them and share them with others. We built the back end without a framework, writing our own HTTP server, router and login sessions, to really understand how a web app works.
+
 ## Core Functionality
  
 **Browsing Recipes:** Users can browse all posted recipes, sortable and filterable by category. Each recipe row shows the recipe name, creator username, and category, with a Save button to add it to the user's Saved Recipes list.
@@ -78,7 +83,7 @@ Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/mychef-recipe-manage
 
 ## ✨Webpage Demonstration
  
-**Sign In:**
+**Sign Up:**
  
 ![Sign in page](images/sign-in.png)
  
@@ -280,69 +285,14 @@ images/
    npm install
    cd client && npm install
 ```
-3. Set up a local Postgres database named `TodoDB` (or update `app.ts` to match your own database name), and configure a `.env` file with your `HOST` and `PORT` if you want to override the defaults.
+3. Set up a local Postgres database named `MyChefDB` (or update `app.ts` to match your own database name), and configure a `.env` file with your `HOST` and `PORT` if you want to override the defaults.
 4. Start the client:
 ```bash
    cd client
    npm run dev
 ```
-5. Start the server:
+5. In a second terminal, start the server from the project root:
 ```bash
-   cd server
    npm run server
 ```
 6. Open the client at `http://localhost:5173` in your browser.
-# Code Design
- 
-## Server
- 
-### Controller Methods:
- 
-**Admin**
- 
-- getAllUsers() ("/admin/users")
-- getAllRecipesAdmin() ("/admin/recipes")
-- deleteUser() ("/admin/users/:userId")
-- deleteRecipeAdmin() ("/admin/recipes/:recipeId")
-**All Recipes**
- 
-- createRecipe() ("/recipes")
-- getAllRecipes() ("/recipes")
-- getOneRecipe() ("/recipes/:recipeId")
-- updateRecipe() ("/recipes/:recipeId")
-- deleteRecipe() ("/recipes/:recipeId")
-**Users' Recipes**
- 
-- getMyRecipes() ("/users/:userId/recipes")
-- getSavedRecipes() ("/users/:userId/saved")
-- addRecipeToSavedList() ("/users/:userId/saved")
-- deleteRecipeFromSavedList("/users/:userId/saved/:recipeId")
-**Steps and Ingredients**
- 
-- addStepToRecipe() ("/recipes/:recipeId/steps")
-- updateRecipeStep() ("/recipes/:recipeId/steps/:stepId")
-- deleteRecipeStep() ("/recipes/:recipeId/steps/:stepId")
-- addIngredient() ("/recipes/:recipeId/ingredients")
-- deleteIngredient() ("/recipes/:recipeId/ingredients")
-### Models:
- 
-- User.ts
-- Recipe.ts
-- Ingredient.ts
-- RecipeStep.ts
-## Client
- 
-### Components
- 
-- NavBar.tsx
-- AppNavigation.tsx
-- Home.tsx
-- Footer.tsx
-- SignUp.tsx
-- Login.tsx
-- CreateRecipe.tsx
-- MyRecipes.tsx
-- SavedRecipes.tsx
-- AllRecipes.tsx
-- RecipeView.tsx
- 
